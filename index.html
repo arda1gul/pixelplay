@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelPlay - Kleine Mini-Games</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        html,
+        body {
+            background: linear-gradient(120deg, #1a1a1a, #222222);
+            font-family: 'Press Start 2P', cursive;
+            color: #fff;
+            line-height: 1.4;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #111;
+        }
+
+        .navbar-brand {
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: #ff9068;
+            transition: color 0.3s;
+        }
+
+        .navbar-brand:hover {
+            color: #ffea00;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            font-size: 0.8rem;
+            transition: color 0.3s, transform 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #ffea00 !important;
+            transform: scale(1.05);
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: url('https://images.unsplash.com/photo-1601277230484-5be7ff1f6160?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            color: #fff;
+            position: relative;
+            border-bottom: 3px solid #ff4b1f;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .hero h1,
+        .hero p,
+        .hero a {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            margin-bottom: 25px;
+        }
+
+        /* Game Cards */
+        .game-card {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 75, 31, 0.5);
+        }
+
+        .game-card img {
+            transition: transform 0.5s;
+            width: 100%;
+            height: auto;
+        }
+
+        .game-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .game-card h5 {
+            color: #ffea00;
+            font-size: 1rem;
+        }
+
+        .game-card p {
+            color: #ccc;
+            font-size: 0.8rem;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(45deg, #ff4b1f, #ff9068);
+            border: none;
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px #ffea00, 0 0 20px #ff4b1f;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            padding: 15px 0;
+            text-align: center;
+            color: #888;
+            font-size: 0.8rem;
+            border-top: 2px solid #ff4b1f;
+            margin-top: auto;
+        }
+
+        footer a {
+            color: #ff9068;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #ffea00;
+        }
+
+        /* Section Titles */
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #ff9068;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 15px;
+            }
+
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .hero p {
+                font-size: 0.8rem;
+            }
+
+            .navbar-brand {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+            }
+
+            .game-card h5 {
+                font-size: 0.9rem;
+            }
+
+            .game-card p {
+                font-size: 0.7rem;
+            }
+
+            .btn-primary {
+                font-size: 0.7rem;
+                padding: 0.3rem 0.6rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+
+            .hero p {
+                font-size: 0.7rem;
+            }
+
+            .btn-primary.btn-lg {
+                font-size: 0.7rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            footer {
+                font-size: 0.7rem;
+            }
+        }
+
+        button {
+            background: linear-gradient(45deg, #ff4b1f, #ff9068);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            color: #fff;
+            margin: 10px;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px #ffea00, 0 0 20px #ff4b1f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">PixelPlay</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#games">Mini-Games</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>PixelPlay</h1>
+                <p>Speel kleine, leuke mini-games direct in je browser. Test je skills, heb plezier en versla de
+                    uitdagingen!</p>
+                <a href="#games" class="btn btn-primary btn-lg">Speel Nu</a>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="py-5">
+            <div class="container">
+                <h2 class="text-center">Onze Kleine Mini-Games</h2>
+                <div class="row g-4 justify-content-center">
+
+                    <!-- Game Card 1 -->
+                    <div class="col-12 col-sm-6 col-lg-4 d-flex">
+                        <div class="card game-card shadow-sm flex-fill">
+                            <div class="card-body">
+                                <h5 class="card-title">4 op een Rij</h5>
+                                <p class="card-text">Plaats slim en maak vier op een rij om te winnen!</p>
+                                <a href="4row.html" class="btn btn-primary">Speel nu</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game Card 2 -->
+                    <div class="col-12 col-sm-6 col-lg-4 d-flex">
+                        <div class="card game-card shadow-sm flex-fill">
+                            <div class="card-body">
+                                <h5 class="card-title">Komt er nog aan!</h5>
+                                <p class="card-text">Deze game is nog in onderhoud</p>
+                                <a href="#" class="btn btn-primary">Speel nu</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game Card 3 -->
+                    <div class="col-12 col-sm-6 col-lg-4 d-flex">
+                        <div class="card game-card shadow-sm flex-fill">
+                            <div class="card-body">
+                                <h5 class="card-title">Komt er nog aan!</h5>
+                                <p class="card-text">Deze game is nog in onderhoud</p>
+                                <a href="#" class="btn btn-primary">Speel nu</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game Card 4 -->
+                    <div class="col-12 col-sm-6 col-lg-4 d-flex">
+                        <div class="card game-card shadow-sm flex-fill">
+                            <div class="card-body">
+                                <h5 class="card-title">Kop of Munt</h5>
+                                <p class="card-text">Raad of het kop of munt wordt. Snel en simpel!</p>
+                                <a href="coinflip.html" class="btn btn-primary">Speel nu</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game Card 5 -->
+                    <div class="col-12 col-sm-6 col-lg-4 d-flex">
+                        <div class="card game-card shadow-sm flex-fill">
+                            <div class="card-body">
+                                <h5 class="card-title">Raad de Imposter</h5>
+                                <p class="card-text">Vind de imposter voordat hij alles saboteert!</p>
+                                <a href="imposter.html" class="btn btn-primary">Speel nu</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game Card 6 -->
+                    <div class="col-12 col-sm-6 col-lg-4 d-flex">
+                        <div class="card game-card shadow-sm flex-fill">
+                            <div class="card-body">
+                                <h5 class="card-title">Boter, Kaas & Eieren</h5>
+                                <p class="card-text">Het klassieke kruisjes-nulletjes spel. Kort en leuk!</p>
+                                <a href="tictactoe.html" class="btn btn-primary">Speel nu</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 PixelPlay. Alle rechten voorbehouden. Gemaakt met &#10084; door
+        <a href="https://arda1gul.github.io" target="_blank">Arda</a>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
